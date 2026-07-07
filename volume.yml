@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-vol
+spec: 
+  containers:
+    - name: nginx-vol
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+      volumeMounts:	
+         - name: hp-pendrive
+           mountPath: /usr/share/nginx/html
+         - name: sandisk-pendrive
+           mountPath: /home/ 	
+  volumes:
+      - name: hp-pendrive
+        emptyDir:
+          sizeLimit: 500Mi
+      - name: sandisk-pendrive
+        emptyDir:
+          sizeLimit: 500Mi   
